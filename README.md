@@ -1,0 +1,1 @@
+# wc-category-menu-synchronization

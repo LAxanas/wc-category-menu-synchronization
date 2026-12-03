@@ -27,6 +27,7 @@ class MWCA_Settings {
             'hide_empty' => 0,
             'enable_search' => 1,
             'enable_load_more' => 1,
+            'delete_data_on_uninstall' => 0,
             'woodmart_style' => 'standard',
             'sort_by' => 'name',
         ];
@@ -146,6 +147,7 @@ class MWCA_Settings {
             'hide_empty' => self::sanitize_boolean( $input['hide_empty'] ?? 0, 0 ),
             'enable_search' => self::sanitize_boolean( $input['enable_search'] ?? 0, 0 ),
             'enable_load_more' => self::sanitize_boolean( $input['enable_load_more'] ?? 0, 0 ),
+            'delete_data_on_uninstall' => self::sanitize_boolean( $input['delete_data_on_uninstall'] ?? 0, 0 ),
             'woodmart_style' => in_array( $style, [ 'standard', 'compact' ], true ) ? $style : $defaults['woodmart_style'],
             'sort_by' => in_array( $sort_by, [ 'name', 'slug' ], true ) ? $sort_by : $defaults['sort_by'],
         ];
@@ -260,6 +262,17 @@ class MWCA_Settings {
                                     <?php esc_html_e( 'By slug', 'mwca' ); ?>
                                 </option>
                             </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php esc_html_e( 'Uninstall', 'mwca' ); ?></th>
+                        <td>
+                            <label>
+                                <input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[delete_data_on_uninstall]"
+                                       value="1" <?php checked( $options['delete_data_on_uninstall'], 1 ); ?>>
+                                <?php esc_html_e( 'Delete plugin settings, widget settings and cached data when the plugin is deleted', 'mwca' ); ?>
+                            </label>
+                            <p class="description"><?php esc_html_e( 'Deactivation does not delete data. Product categories and products are never deleted.', 'mwca' ); ?></p>
                         </td>
                     </tr>
                 </table>

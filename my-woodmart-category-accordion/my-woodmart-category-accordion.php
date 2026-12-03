@@ -2,7 +2,7 @@
 /**
  * Plugin Name: My WoodMart Category Accordion
  * Description: AJAX lazy-loaded WooCommerce product category accordion for large catalogs and WoodMart themes.
- * Version: 1.3.2
+ * Version: 1.3.3
  * License: GPL-2.0+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: mwca
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'MWCA_VERSION' ) ) {
-    define( 'MWCA_VERSION', '1.3.2' );
+    define( 'MWCA_VERSION', '1.3.3' );
 }
 
 if ( ! defined( 'MWCA_PLUGIN_FILE' ) ) {

@@ -2,7 +2,7 @@
 Tags: woocommerce, product-categories, woodmart, accordion
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPL-2.0-or-later
 
 == Description ==
@@ -39,7 +39,14 @@ Supported values: `limit` (1-50), `height` (100-2000), `show_count`, `hide_empty
 `search`, `load_more` (each accepts 1/0, true/false, yes/no, or on/off), `style`
 (`standard` or `compact`), and `orderby` (`name` or `slug`).
 
+The uninstall setting is off by default. If enabled, deleting the plugin removes its
+settings, widget settings and cached data. Deactivation does not delete data; products
+and product categories are not removed. On multisite, cleanup applies to the current site.
+
 == Changelog ==
+
+= 1.3.3 =
+* Added an opt-in setting for deleting plugin data on uninstall.
 
 = 1.3.2 =
 * Security: AJAX handlers verify signed per-instance options and reject tampered or stale configurations.

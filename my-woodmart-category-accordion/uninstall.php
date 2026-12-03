@@ -2,15 +2,21 @@
 /**
  * Uninstall cleanup for My WoodMart Category Accordion.
  *
- * Removes plugin options and cached transients when the plugin is
- * deleted from WordPress.
+ * Removes plugin data only if the administrator opted in.
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     exit;
 }
 
+// Existing installations retain their data unless cleanup was explicitly enabled.
+$settings = get_option( 'mwca_settings', [] );
+if ( ! is_array( $settings ) || ! isset( $settings['delete_data_on_uninstall'] ) || '1' !== (string) $settings['delete_data_on_uninstall'] ) {
+    return;
+}
+
 delete_option( 'mwca_settings' );
+delete_option( 'widget_mwca_category_accordion' );
 delete_option( 'mwca_cache_version' );
 
 global $wpdb;
